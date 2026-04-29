@@ -1,0 +1,209 @@
+<main class="main">
+  <div class="content">
+    <h2>Cadastro de Clientes</h2>
+  </div>
+</main>
+<div class="container">
+  <div class="row">
+    <div class="col-6">
+      <div class="mb-3">
+        <label for="exampleFormControlInput1" class="form-label">Razão Social</label>
+        <input type="text" class="form-control" placeholder="Nome" [(ngModel)]="clientes.razaoSocial" />
+      </div>
+    </div>
+
+    <div class="col-6">
+      <div class="mb-3">
+        <label for="exampleFormControlInput1" class="form-label">Nome Fantasia</label>
+        <input type="text" class="form-control" placeholder="Nome" [(ngModel)]="clientes.nomeFantasia" />
+      </div>
+    </div>
+
+    <div class="col-6">
+      <div class="mb-3">
+        <label for="exampleFormControlInput1" class="form-label">E-mail</label>
+        <input type="email" class="form-control" placeholder="email@email.com" [(ngModel)]="clientes.email" />
+      </div>
+    </div>
+
+    <div class="col-6">
+      <div class="mb-3">
+        <label for="exampleFormControlInput1" class="form-label">CNPJ</label>
+        <input type="text" class="form-control" placeholder="00.000.000/0000-00" [(ngModel)]="clientes.cnpj" />
+      </div>
+    </div>
+
+    <div class="col-6">
+      <div class="mb-3">
+        <label for="exampleFormControlInput1" class="form-label">Logradouro</label>
+        <input type="text" class="form-control" placeholder="endereço" [(ngModel)]="clientes.logradouro" />
+      </div>
+    </div>
+
+    <div class="col-6">
+      <div class="mb-3">
+        <label for="exampleFormControlInput1" class="form-label">Número</label>
+        <input type="number" name="numero" min="0" class="form-control" [(ngModel)]="clientes.numero"/>
+      </div>
+    </div>
+
+   <div class="col-6">
+      <div class="mb-3">
+        <label for="exampleFormControlInput1" class="form-label">Bairro</label>
+        <input type="text" class="form-control" [(ngModel)]="clientes.bairro" />
+      </div>
+    </div>
+
+    <div class="col-6">
+      <div class="mb-3">
+        <label for="exampleFormControlInput1" class="form-label">Cidade</label>
+        <input type="text" class="form-control" [(ngModel)]="clientes.cidade" />
+      </div>
+    </div>
+
+    <div class="col-6">
+      <div class="mb-3">
+        <label for="exampleFormControlInput1" class="form-label">Estado</label>
+        <select id="estado" name="estado" class="form-select" [(ngModel)]="clientes.uf">
+          <option selected>Selecione o estado</option>
+          <option value="AC">AC</option>
+          <option value="AL">AL</option>
+          <option value="AP">AP</option>
+          <option value="AM">AM</option>
+          <option value="BA">BA</option>
+          <option value="CE">CE</option>
+          <option value="DF">DF</option>
+          <option value="ES">ES</option>
+          <option value="GO">GO</option>
+          <option value="MA">MA</option>
+          <option value="MT">MT</option>
+          <option value="MS">MS</option>
+          <option value="MG">MG</option>
+          <option value="PA">PA</option>
+          <option value="PB">PB</option>
+          <option value="PR">PR</option>
+          <option value="PE">PE</option>
+          <option value="PI">PI</option>
+          <option value="RJ">RJ</option>
+          <option value="RN">RN</option>
+          <option value="RS">RS</option>
+          <option value="RO">RO</option>
+          <option value="RR">RR</option>
+          <option value="SC">SC</option>
+          <option value="SP">SP</option>
+          <option value="SE">SE</option>
+          <option value="TO">TO</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="col-6">
+      <div class="mb-3">
+        <label for="exampleFormControlInput1" class="form-label">CEP</label>
+        <input type="text" class="form-control" placeholder="00000 - 000" [(ngModel)]="clientes.cep" />
+      </div>
+    </div>
+
+    <div class="col-6">
+      <div class="mb-3">
+        <label class="form-label">Valor de crédito</label>
+        <input type="number" min="0" class="form-control" [(ngModel)]="clientes.valorCredito"/>
+      </div>
+    </div>
+
+    <div class="col-6">
+      <div class="mb-3">
+        <label class="form-label">Quantidade de Funcionários</label>
+        <input type="number" min="0" class="form-control" [(ngModel)]="clientes.quantidadeFuncionarios"/>
+      </div>
+    </div>
+
+    <div class="col-6">
+      <div class="mb-3">
+        <label for="exampleFormControlInput1" class="form-label">Data da Empresa do Cliente</label>
+        <input type="date" name="Fundação da empresa" class="form-control" [(ngModel)]="clientes.dataCliente"/>
+      </div>
+    </div>
+
+    <div class="col-6">
+      <div class="mb-3">
+        <label for="exampleFormControlInput1" class="form-label">Modelo do perfil</label>
+        <div class="form-check">
+          <input type="radio" value="true" class="form-check-input" name="flexRadioDisabled" [(ngModel)]="clientes.ativo" id="flexRadioDisabled"/>
+          <label class="form-check-label" for="flexRadioDisabled"> Ativado </label>
+        </div>
+        <div class="form-check">
+          <input type="radio" value="false" class="form-check-input" name="flexRadioDisabled" [(ngModel)]="clientes.ativo" id="flexRadioDisabled"/>
+          <label class="form-check-label" for="flexRadioCheckedDisabled"> Desativado </label>
+        </div>
+      </div>
+    </div>
+
+    <!-- <div class="col-6">
+      <div class="mb-3">
+        <label for="exampleFormControlInput1" class="form-label">Status</label>
+        <div class="form-check">
+          <input class="form-check-input" type="radio" value="Ativado" name="flexRadioDisabled" [(ngModel)]="clientes.status" id="flexRadioDisabled"/>
+          <label class="form-check-label" for="flexRadioDisabled"> Cadastrado </label>
+        </div>
+        <div class="form-check">
+          <input class="form-check-input" type="radio" value="Desativado" name="flexRadioDisabled" [(ngModel)]="clientes.status" id="flexRadioDisabled"/>
+          <label class="form-check-label" for="flexRadioCheckedDisabled"> Deletato </label>
+        </div>
+      </div>
+    </div> -->
+
+    <div class="col-6">
+      <div class="mb-3">
+        <button type="button" class="btn btn-success" (click)="salvarCliente()">Salvar</button>
+
+
+
+<!-- 
+    <div class="col-6">
+      <div class="mb-3">
+        <button type="button" class="btn btn-success" (click)="salvarUsuario()">Salvar</button>
+        <button type="button" class="btn btn-success" (click)="atualizarUsuario()">
+          Atualizar
+        </button>
+
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Excluir</th>
+              <th>Editar</th>
+              <th>Nome</th>
+              <th>email</th>
+              <th>datadeNascimento</th>
+              <th>Idade</th>
+              <th>Cidade</th>
+              <th>Estado</th>
+              <th>Perfil</th>
+              <th>ModelodoPerfil</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (user of usuariosLista; track user.id) {
+              <tr>
+                <td>
+                  <button class="btn btn-success" (click)="deleteUsuario(user.id)">Excluir</button>
+                </td>
+                <td>
+                  <button class="btn btn-success" (click)="update(user)">Editar</button>
+                </td>
+                <td>{{ user.nome }}</td>
+                <td>{{ user.email }}</td>
+                <td>{{ user.dataNascimento }}</td>
+                <td>{{ user.idade }}</td>
+                <td>{{ user.cidade }}</td>
+                <td>{{ user.estado }}</td>
+                <td>{{ user.permissoes }}</td>
+                <td>{{ user.ativo }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div> -->

@@ -1,0 +1,219 @@
+<main class="main">
+  <div class="content">
+    <h2>Cadastro de Produtos</h2>
+  </div>
+</main>
+
+<div class="card mb-4">
+  <div class="card-header">
+    Campos de Cadastro
+  </div>
+  <div class="card-body">
+    <div class="container">
+  <div class="row">
+    <div class="col-4">
+      <div class="mb-4">
+        <label for="exampleFormControlInput1" class="form-label">Código</label>
+        <input type="text" class="form-control" placeholder="Ex: 00123" [(ngModel)]="product.code" />
+      </div>
+    </div>
+
+    <div class="col-4">
+      <div class="mb-3">
+        <label for="exampleFormControlInput1" class="form-label">Tipo</label>
+        <input type="text" class="form-control" placeholder="Ex: Produto / Serviço" [(ngModel)]="product.type" />
+      </div>
+    </div>
+
+    <div class="col-4">
+      <div class="mb-3">
+        <label for="exampleFormControlInput1" class="form-label">Unidade</label>
+         <select id="unidade" name="unidade" class="form-select" [(ngModel)]="product.unitOfMeasure">
+          <option value="Milimetros"> Milimetros</option>
+          <option value="Centimetros"> Centimetros</option>
+          <option value="Metros"> Metros</option>
+          <option value="Peça"> Peça</option>
+          <option value="Kilo"> Kg</option>
+         </select>
+      </div>
+    </div>
+
+    <div class="col-12">
+      <div class="mb-3">
+        <label for="exampleFormControlInput1" class="form-label">Descrição</label>
+        <input type="text" class="form-control" placeholder="Descrição do Produto" [(ngModel)]="product.description" />
+      </div>
+    </div>
+    
+    <div class="col-4">
+      <div class="mb-3">
+        <label class="form-label">Preço</label>
+        <input type="text" min="0" class="form-control" mask="separator.2" prefix="R$ " thousandSeparator="." decimalMarker="," [(ngModel)]="product.price"/>
+      </div>
+    </div>
+
+    <div class="col-4">
+      <div class="mb-3">
+        <label for="exampleFormControlInput1" class="form-label">Armazém</label>
+         <select id="armazem" name="armazem" class="form-select" [(ngModel)]="product.warehouse">
+          <option value="A1">Almoxarifado 01</option>
+          <option value="A2">Almoxarifado 02</option>
+          <option value="A3">Almoxarifado 03</option>
+          <option value="A4">Almoxarifado 04</option>
+          <option value="A5">Almoxarifado 05</option>
+         </select>
+      </div>
+    </div>
+
+    <div class="col-4">
+      <div class="mb-3">
+        <label class="form-label">Quantidade de Estoque</label>
+        <input type="text" mask="separator.0" thousandSeparator="." min="0" class="form-control" [(ngModel)]="product.stockQuantity"/>
+      </div>
+    </div>
+
+    <div class="col-4">
+      <div class="mb-3">
+        <label for="exampleFormControlInput1" class="form-label">Lote</label>
+        <input type="text" class="form-control" [(ngModel)]="product.batch" />
+      </div>
+    </div>
+
+    <div class="col-4">
+      <div class="mb-3">
+        <label for="exampleFormControlInput1" class="form-label">Validade</label>
+        <input type="date" name="Data de validade" class="form-control" [(ngModel)]="product.expirationDate"/>
+      </div>
+    </div>
+
+    <div class="col-4">
+      <div class="mb-3">
+        <label for="exampleFormControlInput1" class="form-label">Status</label>
+
+        <div class="form-check">
+          <input type="radio" value="true" class="form-check-input" name="status" [(ngModel)]="product.ativo" id="flexRadioDisabled"/>
+          <label class="form-check-label" for="flexRadioDisabled"> Ativo </label>
+        </div>
+        <div class="form-check form-check-inline">
+          <input type="radio" value="false" class="form-check-input" name="status" [(ngModel)]="product.ativo" id="flexRadioDisabled"/>
+          <label class="form-check-label" for="flexRadioCheckedDisabled"> Inativo </label>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+</div>
+
+<div class="card mb-4">
+  <div class="card-header">
+    Campo de seleçao da Imagem
+  </div>
+   <div class="card-body">
+        <div class="mb-4">
+          <label class="form-label">Imagem</label>
+          <input type="file" class="form-control" accept="image/*" (change)="onFileSelected($event)" />
+      </div>
+    </div>
+</div>
+
+<div class="card mb-4">
+  <div class="card-header">
+    Botões de seleção
+  </div>
+  <div class="card-body">
+        <div class="mb-2 d-flex justify-content-end gap-2">
+            <button type="reset" class="btn btn-secondary btn-sm" (click)="clear()" >Limpar</button>
+            <button type="button" class="btn btn-primary btn-lg" (click)="saveProducts()">Salvar Produto </button>
+        </div>
+    </div>
+</div>
+
+<table class="table">
+          <thead>
+            <tr>
+              <!-- <th>Excluir</th> -->
+              <th>Código</th>
+              <th>Tipo</th>
+              <th>Unidade</th>
+              <th>Descrição</th>
+              <th>Preço</th>
+              <th>Armázem</th>
+              <th>Quantidade de Estoque</th>
+              <th>Lote</th>
+              <th>Validade</th>
+              <th>Status</th>
+              <th>Imagem</th>
+            </tr>
+          </thead>
+          <tbody>
+             @for (product of productsList; track product.id) {
+              <tr>
+                <!-- <td>
+                  <button class="btn btn-success" (click)="deleteProducts(user.id)">Excluir</button>
+                </td>
+                <td>
+                  <button class="btn btn-success" (click)="update(user)">Editar</button>
+                </td> -->
+                <td>{{ product.code }}</td>
+                <td>{{ product.type }}</td>
+                <td>{{ product.unitOfMeasure }}</td>
+                <td>{{ product.description }}</td>
+                <td>{{ product.price | currency:'BRL':'symbol':'1.2-2' }}</td>
+                <td>{{ product.warehouse }}</td>
+                <td>{{ product.stockQuantity | number:'1.0-0' }}</td>
+                <td>{{ product.batch }}</td>
+                <td>{{ product.expirationDate | date:'dd/MM/yyyy' }}</td>
+                <td>
+                  <span class="badge" [ngClass]="product.ativo ? 'text-bg-success' : 'text-bg-danger'">
+                  {{ product.ativo ? 'Ativo' : 'Inativo'}}
+                  </span>
+                </td>
+                <td><img [src]="product.image" alt="Produtos" width="80" height="80" title="Imagem do produto"></td>
+              </tr>
+            }
+          </tbody>
+</table>
+
+ <div class="container mt-4">                                                                                     <!-- centraliza e da espaçamento -->
+  <div class="row">                                                                                               <!-- cria a linha do grid (Bootstrap) -->
+    
+    @for (product of productsList; track product.id) {                                                            <!-- Percorer a lista de productlist por exemplo e cria um card para cada produto -->
+      <div class="col-md-3 mb-3">                                                                                 <!-- divide a tela em 12 partes no caso 3 cards por linha e espaço entre eles -->  
+        <div class="card h-100 shadow-sm">                                                                        <!-- estrutura do card -->
+                                                                                                                  <!-- src = binding a imagem = pegar a imagem do produto  -->
+          <img                                                                                                     
+            [src]="product.image"                                                                                  
+            class="card-img-top"
+            alt="Produto"
+            style="height: 180px; object-fit: cover;"
+          />
+            <div class="card-body">                                                                                 <!-- Corpo do texto do produto -->
+
+            <h5 class="card-title">{{ product.description }}</h5>
+            <p class="text-muted">Código: {{ product.code }}</p>
+
+            <p><strong>Tipo:</strong> {{ product.type }}</p>                                                        <!-- <strong> = label {{ valor dinamico}} -->
+            <p><strong>Unidade:</strong> {{ product.unitOfMeasure }}</p>
+            <p><strong>Preço:</strong> {{ product.price | currency:'BRL' }}</p>
+            <p><strong>Armazém:</strong> {{ product.warehouse }}</p>
+            <p><strong>Estoque:</strong> {{ product.stockQuantity | number:'1.0-0' }}</p>
+            <p><strong>Lote:</strong> {{ product.batch }}</p>
+            <p><strong>Validade:</strong> {{ product.expirationDate | date:'dd/MM/yyyy' }}</p>
+
+          </div>
+
+           <div class="card-footer bg-white border-0">
+            <span 
+              class="badge"
+              [ngClass]="product.ativo ? 'text-bg-success' : 'text-bg-danger'">                                     <!--  ngClass = aplica classe dinamica -->
+              {{ product.activo ? 'Ativo' : 'Inativo' }}
+            </span>
+          </div>
+
+        </div>
+      </div>
+    }
+
+  </div>
+</div>
